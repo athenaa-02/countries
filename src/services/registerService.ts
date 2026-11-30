@@ -15,8 +15,8 @@ export async function registerService(userData: UserFormValues) {
     }
   });
   
-  console.log(data.user, error);
-  console.log(data.user?.id);
+
+  if(error) throw error
 
 
   const fileName = `${data.user?.id}/avatar.${FILE_TYPE}`;
@@ -27,7 +27,7 @@ export async function registerService(userData: UserFormValues) {
 export async function uploadAvatar(fileName: string, image: File) {
   const { data, error } = await supabase.storage
     .from("avatars")
-    .upload(fileName, image);
+    .upload(fileName, image, { upsert: true });
 
   if (error) {
     console.log(error.message);

@@ -4,10 +4,12 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerService } from "../../services/registerService";
+import { useNavigate } from "react-router-dom";
 
 
 function RegisterForm() {
   const [preview, setPreview] = useState<null | string>(null);
+  const navigate = useNavigate()
 
   const {
     register,
@@ -21,6 +23,10 @@ function RegisterForm() {
     console.log(values)
 
 registerService(values)
+
+navigate('/')
+
+
     // console.log(values.flag[0]);
     // try {
     //   const url = await uploadFlag(values.alpha_2, values.flag[0]);
@@ -142,7 +148,8 @@ registerService(values)
                 <button
                   onClick={() => setPreview(null)}
                   className="bg-gray-300 p-1 rounded cursor-pointer"
-                >
+               type="reset"
+               >
                   clear
                 </button>
               </div>

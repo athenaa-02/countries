@@ -206,6 +206,7 @@ function AdminAddCountries() {
                 <button
                   onClick={() => setPreview(null)}
                   className="bg-gray-300 p-1 rounded cursor-pointer"
+                  type="reset"
                 >
                   clear
                 </button>

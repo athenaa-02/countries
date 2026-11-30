@@ -6,17 +6,20 @@ const FILE_TYPE = "webp";
 export async function registerService(userData: UserFormValues) {
   // if(!userData.name) return
   // const name = userData.name.split(' ').shift()?.toLowerCase()
-  const fileName = `${userData.name}/avatar.${FILE_TYPE}`;
-
+  
   const { data, error } = await supabase.auth.signUp({
     email: userData.email,
     password: userData.password,
     options:{
-        data:{ name:userData.name, gender: userData.gender,  }
+      data:{ name:userData.name, gender: userData.gender,  }
     }
   });
+  
+  console.log(data.user, error);
+  console.log(data.user?.id);
 
-  console.log(data, error);
+
+  const fileName = `${data.user?.id}/avatar.${FILE_TYPE}`;
 
   const url = await uploadAvatar(fileName, userData.avatar[0]);
 }

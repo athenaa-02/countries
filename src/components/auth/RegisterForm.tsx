@@ -84,7 +84,7 @@ navigate('/')
             </div>
           </div>
           <div>
-            <label htmlFor="password" className="text-sm text-[#666666]">
+            <label htmlFor="password" typeof="password" className="text-sm text-[#666666]">
               password:
             </label>
             <input
@@ -139,10 +139,10 @@ navigate('/')
                   {...oneFile}
                   onChange={(e) => {
                     oneFile.onChange(e);
-                    const file = e.target.files![0];
-                    const url = URL.createObjectURL(file);
+                    const file = e.target.files?.[0];
+                    const url = file? URL.createObjectURL(file) : null;
                     if (preview) URL.revokeObjectURL(preview);
-                    setPreview(file ? url : null);
+                    setPreview(url);
                   }}
                 />
                 <button

@@ -22,6 +22,7 @@ export async function registerService(userData: UserFormValues) {
   const fileName = `${data.user?.id}/avatar.${FILE_TYPE}`;
 
   const url = await uploadAvatar(fileName, userData.avatar[0]);
+  
 }
 
 export async function uploadAvatar(fileName: string, image: File) {

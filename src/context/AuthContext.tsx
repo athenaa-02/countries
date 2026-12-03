@@ -1,6 +1,9 @@
 import { createContext, useCallback, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../components/lib/supabaseClient";
 import type { User } from "@supabase/supabase-js";
+import { useNavigate } from "react-router-dom";
+
+
 
 interface AuthUser {
   id: string;
@@ -63,6 +66,7 @@ if(error) console.error(error.message)
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+const navigate = useNavigate()
 
   useEffect(() => {
    
@@ -73,8 +77,10 @@ let active = true
 console.log(session.user)
     setTimeout(async () =>{
       if(!active) return
-      setUser(session?.user ? await buildUser(session.user) :null)
-      if(active) setLoading(false)
+      const next = session?.user ? await buildUser(session.user) :null
+      if(!active) return
+      setUser(next)
+      setLoading(false)
 
     }, 0)
   }) 
@@ -87,9 +93,15 @@ return() =>{
   }, []);
 
 
+
  const logout = useCallback(async() =>{
-  await supabase.auth.signOut()
- }, [])
+  
+  const {error} = await supabase.auth.signOut()
+  console.log(error)
+  navigate('/', {replace:true})
+ }, [navigate])
+
+
 
 
  const refreshProfile = useCallback(async ()=>{

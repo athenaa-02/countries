@@ -2,7 +2,7 @@ import { useContext } from "react"
 import { AuthContext } from "../../context/AuthContext"
 
 function ProfileCard() {
- const {user, loading} = useContext(AuthContext)
+ const {user, loading, logout} = useContext(AuthContext)
  console.log(user)
 
    if(loading){ <p>loading...</p>}
@@ -12,6 +12,9 @@ function ProfileCard() {
        <span>{user?.name}</span>
        <p>{user?.email}</p>
        <span>{user?.gender}</span>
+    </div>
+    <div>
+      <button onClick={() => logout()} className="bg-[red] text-white p-1.5 cursor-pointer">logout</button>
     </div>
     </>
   )
